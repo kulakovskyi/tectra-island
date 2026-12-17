@@ -2,7 +2,7 @@
   "name": "tectra-island",
   "version": "1.0.0",
   "private": true,
-  "description": "The tectra Angular UI kit as a pixel-art island city you can sail around and drive \u2014 rendered live with three.js.",
+  "description": "The tectra Angular UI kit as a pixel-art island city you can sail around and drive — rendered live with three.js.",
   "homepage": "https://island.tectra-ng.com",
   "repository": {
     "type": "git",
@@ -82,6 +82,6 @@
     "prettier": "^3.10.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.76.0",
-    "wrangler": "^4.151.2"
+    "wrangler": "^4.175.0"
   }
 }

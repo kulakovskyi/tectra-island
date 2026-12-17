@@ -73,7 +73,7 @@ jobs:
             exit 0
           fi
           for attempt in 1 2 3; do
-            npx --yes wrangler@4.151.2 deploy && exit 0
+            npx --yes wrangler@4.175.0 deploy && exit 0
             echo "::warning::Cloudflare deploy failed (attempt $attempt of 3), retrying"
             sleep $((attempt * 20))
           done
