@@ -56,8 +56,8 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@angular-devkit/core": "^22.3.0",
-    "@angular-devkit/schematics": "^22.3.0",
+    "@angular-devkit/core": "^22.3.1",
+    "@angular-devkit/schematics": "^22.3.1",
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.3",
@@ -71,7 +71,7 @@
     "@nx/js": "^24.1.0",
     "@nx/web": "^24.1.0",
     "@nx/workspace": "^24.1.0",
-    "@schematics/angular": "^22.3.0",
+    "@schematics/angular": "^22.3.1",
     "@types/node": "^22.20.7",
     "@types/three": "^0.187.0",
     "angular-eslint": "^22.8.0",
