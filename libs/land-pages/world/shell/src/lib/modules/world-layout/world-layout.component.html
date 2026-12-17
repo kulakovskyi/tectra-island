@@ -1,0 +1,23 @@
+<canvas #canvas class="world__canvas" aria-label="A pixel art island city, rendered live"></canvas>
+<div class="world__bars" aria-hidden="true"><i></i><i></i></div>
+
+@if (!worldContextService.started()) {
+  @defer {
+    <land-intro-screen />
+  }
+} @else {
+  <land-topbar class="world__hud" />
+  @if (worldContextService.mode() === 'tour') {
+    @defer {
+      <land-tour class="world__hud" />
+    }
+  } @else {
+    @defer {
+      <land-drive-hud class="world__hud" />
+    }
+    <land-minimap class="world__hud" />
+  }
+}
+
+<land-settings-modal />
+<tx-toast position="top-right" [dt]="toastTokens" />

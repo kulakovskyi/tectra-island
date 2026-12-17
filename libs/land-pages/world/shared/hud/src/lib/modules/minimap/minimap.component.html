@@ -1,0 +1,3 @@
+<canvas #map [width]="size" [height]="size" role="img" aria-label="Minimap of the island"></canvas>
+<span class="minimap__north" aria-hidden="true">N</span>
+<span class="minimap__label">{{ worldContextService.mode() === 'drive' ? 'GPS' : 'MAP' }}</span>

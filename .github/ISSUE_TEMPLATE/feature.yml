@@ -1,0 +1,16 @@
+name: Idea
+description: A new district, vehicle, weather, sound or anything else for the island.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should be on the island and why it would be fun.
+    validations:
+      required: true
+  - type: textarea
+    id: kit
+    attributes:
+      label: Which part of tectra does it show off?
+      description: Optional — districts work best when they demonstrate a package or component.

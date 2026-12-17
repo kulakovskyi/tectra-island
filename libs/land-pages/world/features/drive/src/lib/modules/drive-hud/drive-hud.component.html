@@ -1,0 +1,62 @@
+@if (worldContextService.telemetry(); as telemetry) {
+  <div class="drive__mission land-panel">
+    <div class="drive__mission-head">
+      <span class="land-eyebrow">Objective</span>
+      <span class="drive__count">{{ telemetry.discovered }}/{{ telemetry.total }}</span>
+    </div>
+    <p class="drive__goal">
+      {{
+        telemetry.discovered === telemetry.total
+          ? 'Island complete. Cruise as long as you like.'
+          : 'Drive through the light beams to find every district.'
+      }}
+    </p>
+    <tx-progress-bar [value]="discoveredPercent()" size="small" ariaLabel="Districts found" />
+    @if (telemetry.waypointLabel) {
+      <div class="drive__waypoint">
+        <span class="drive__arrow" [style.transform]="waypointRotation()"><tx-icon name="arrow-up" /></span>
+        <span>{{ telemetry.waypointLabel }}</span>
+        <b>{{ waypointDistance() }} m</b>
+      </div>
+    }
+  </div>
+
+  <div class="drive__gauge" [class.drive__gauge--boost]="telemetry.boost">
+    <tx-knob
+      [value]="speed()"
+      [max]="maxGaugeSpeed"
+      [size]="180"
+      [strokeWidth]="9"
+      arc="dial"
+      readonly
+      [showValue]="false"
+      ariaLabel="Speed"
+    />
+    <div class="drive__readout">
+      <b>{{ speed() }}</b>
+      <span>KM/H</span>
+    </div>
+    <span class="drive__gear">{{ telemetry.gear }}</span>
+  </div>
+}
+
+<div class="drive__keys" aria-label="Controls">
+  @for (entry of driveKeys; track entry.action) {
+    <span class="drive__key">
+      @for (key of entry.keys; track key) {
+        <span class="land-kbd">{{ key }}</span>
+      }
+      {{ entry.action }}
+    </span>
+  }
+</div>
+
+@if (worldContextService.crashWord(); as word) {
+  <div class="drive__crash" aria-live="assertive">{{ word }}</div>
+}
+
+<land-touch-controls />
+
+<button txButton severity="contrast" size="small" icon="video" class="drive__camera" (click)="worldContextService.cycleCameraView()">
+  Zoom · {{ cameraLabel() }}
+</button>

@@ -1,0 +1,67 @@
+<a class="topbar__brand topbar__chip" [href]="landLinks.docs" target="_blank" rel="noopener" aria-label="tectra documentation">
+  <span class="topbar__mark"><tx-icon name="layers" /></span>
+  <span class="topbar__name">TECTRA</span>
+  <span class="topbar__edition">ISLAND</span>
+</a>
+
+@if (worldContextService.mode() === 'tour') {
+  <nav class="topbar__chapters topbar__chip" aria-label="Districts">
+    @for (chapter of chapters; track chapter.id; let index = $index) {
+      <button
+        type="button"
+        class="topbar__chapter"
+        [class.topbar__chapter--active]="worldContextService.chapter() === index"
+        [attr.aria-current]="worldContextService.chapter() === index ? 'step' : null"
+        [attr.aria-label]="chapter.district"
+        [txTooltip]="chapter.district"
+        tooltipPlacement="bottom"
+        (click)="goToChapter(index)"
+      >
+        {{ index + 1 }}
+      </button>
+    }
+  </nav>
+} @else {
+  <div class="topbar__live topbar__chip"><i></i>FREE ROAM</div>
+}
+
+<div class="topbar__actions topbar__chip">
+  <button
+    txButton
+    text
+    [icon]="worldContextService.sound() ? 'volume-up' : 'volume-off'"
+    [attr.aria-label]="worldContextService.sound() ? 'Mute' : 'Unmute'"
+    [txTooltip]="worldContextService.sound() ? 'Mute' : 'Unmute'"
+    tooltipPlacement="bottom"
+    (click)="toggleSound()"
+  ></button>
+  <button
+    txButton
+    text
+    icon="cog"
+    aria-label="Settings"
+    txTooltip="Settings"
+    tooltipPlacement="bottom"
+    (click)="worldContextService.settingsOpen.set(true)"
+  ></button>
+  <a
+    txButton
+    text
+    icon="github"
+    [href]="landLinks.github"
+    target="_blank"
+    rel="noopener"
+    aria-label="GitHub"
+    txTooltip="GitHub"
+    tooltipPlacement="bottom"
+  ></a>
+  @if (worldContextService.mode() === 'tour') {
+    <button txButton icon="car" class="topbar__drive" (click)="worldContextService.startDriving()">
+      Drive <span class="land-kbd">G</span>
+    </button>
+  } @else {
+    <button txButton severity="contrast" icon="times" (click)="worldContextService.stopDriving()">
+      Exit <span class="land-kbd">Esc</span>
+    </button>
+  }
+</div>

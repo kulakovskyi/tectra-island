@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  margin-top: 6px;
+  background: var(--land-ink);
+  box-shadow: var(--land-pixel-border);
+}
+
+.code__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 12px;
+  border-bottom: 2px solid rgb(255 255 255 / 0.12);
+  color: rgb(255 255 255 / 0.55);
+}
+
+.code__bar i {
+  width: 8px;
+  height: 8px;
+  background: #ff5f57;
+}
+
+.code__bar i:nth-child(2) {
+  background: #febc2e;
+}
+
+.code__bar i:nth-child(3) {
+  background: #28c840;
+}
+
+.code__bar span {
+  flex: 1;
+  margin-left: 6px;
+}
+
+pre {
+  margin: 0;
+  padding: 12px 14px 14px;
+  font:
+    500 13px/1.5 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
+  color: #e6e1ff;
+  overflow-x: auto;
+}
+
+:host ::ng-deep {
+  .token-k {
+    color: #ff7ad9;
+  }
+
+  .token-s {
+    color: #9dff7a;
+  }
+
+  .token-d,
+  .token-a {
+    color: var(--land-accent);
+  }
+
+  .token-p {
+    color: #8ab4ff;
+  }
+
+  .token-t {
+    color: #ffb86b;
+  }
+
+  .token-c {
+    color: #7a7396;
+  }
+}

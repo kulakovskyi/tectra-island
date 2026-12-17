@@ -1,0 +1,51 @@
+<div class="touch__pad">
+  <button
+    type="button"
+    aria-label="Steer left"
+    (pointerdown)="pressControl('left', $event)"
+    (pointerup)="releaseControl('left')"
+    (pointercancel)="releaseControl('left')"
+  >
+    <tx-icon name="arrow-left" />
+  </button>
+  <button
+    type="button"
+    aria-label="Steer right"
+    (pointerdown)="pressControl('right', $event)"
+    (pointerup)="releaseControl('right')"
+    (pointercancel)="releaseControl('right')"
+  >
+    <tx-icon name="arrow-right" />
+  </button>
+</div>
+<div class="touch__pad">
+  <button
+    type="button"
+    class="touch__small"
+    aria-label="Boost"
+    (pointerdown)="pressControl('boost', $event)"
+    (pointerup)="releaseControl('boost')"
+    (pointercancel)="releaseControl('boost')"
+  >
+    <tx-icon name="bolt" />
+  </button>
+  <button
+    type="button"
+    aria-label="Brake"
+    (pointerdown)="pressControl('brake', $event)"
+    (pointerup)="releaseControl('brake')"
+    (pointercancel)="releaseControl('brake')"
+  >
+    <tx-icon name="arrow-down" />
+  </button>
+  <button
+    type="button"
+    class="touch__gas"
+    aria-label="Accelerate"
+    (pointerdown)="pressControl('throttle', $event)"
+    (pointerup)="releaseControl('throttle')"
+    (pointercancel)="releaseControl('throttle')"
+  >
+    <tx-icon name="arrow-up" />
+  </button>
+</div>

@@ -1,0 +1,95 @@
+<section [id]="chapters[0].id" class="tour__hero" [class.tour--in]="activeChapter() === 0">
+  <div class="tour__hero-copy">
+    <div class="tour__tags">
+      <tx-tag value="Angular 22" icon="bolt" />
+      <tx-tag value="Signals · zoneless" severity="secondary" />
+      <tx-tag value="MIT" severity="success" />
+    </div>
+    <h1 class="tour__title">TECTRA<span>ISLAND</span></h1>
+    <p class="tour__lead">
+      An Angular UI kit as a tiny pixel island: 91 components, own tokens, themes, charts, editors and 367 icons. Scroll to sail around, or
+      grab the keys and drive.
+    </p>
+    <div class="tour__cta">
+      <button txButton size="large" icon="arrow-down" (click)="goToChapter(1)">Start the tour</button>
+      <button txButton size="large" severity="contrast" outlined icon="car" (click)="worldContextService.startDriving()">
+        Drive <span class="land-kbd">G</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section [id]="chapters[1].id" class="tour__chapter tour__chapter--right" [class.tour--in]="activeChapter() === 1">
+  <article class="tour__panel land-panel">
+    <p class="land-eyebrow">District 02 · Downtown</p>
+    <h2>Every block of an app.</h2>
+    <p>Forms, overlays, tables, trees, date pickers and editors — 91 components on signals and OnPush, server-rendered and accessible.</p>
+    <land-world-controls />
+  </article>
+</section>
+
+<section [id]="chapters[2].id" class="tour__chapter" [class.tour--in]="activeChapter() === 2">
+  <article class="tour__panel land-panel">
+    <p class="land-eyebrow">District 03 · Signal Tower</p>
+    <h2>Data that moves.</h2>
+    <p>
+      Line, column and pie charts on plain SVG — no chart library — plus knobs, meters and stat tiles. Below: this island, measured live.
+    </p>
+    <land-live-telemetry />
+    <div class="tour__tags">
+      <tx-tag value="@tectra-ng/charts" />
+      <tx-tag value="no chart library" severity="secondary" />
+    </div>
+  </article>
+</section>
+
+<section [id]="chapters[3].id" class="tour__chapter tour__chapter--right" [class.tour--in]="activeChapter() === 3">
+  <article class="tour__panel land-panel">
+    <p class="land-eyebrow">District 04 · Harbor</p>
+    <h2>Write anything.</h2>
+    <p>
+      A rich text editor on the ProseMirror core and a code editor on the CodeMirror core. Toolbars, history, search, tokenizers and diff
+      are ours.
+    </p>
+    <land-code-sample />
+  </article>
+</section>
+
+<section [id]="chapters[4].id" class="tour__chapter" [class.tour--in]="activeChapter() === 4">
+  <article class="tour__panel land-panel">
+    <p class="land-eyebrow">District 05 · Night Market</p>
+    <h2>Repaint the island.</h2>
+    <p>Design tokens, CSS variables, light and dark, three styles. Pick an accent — the interface and every neon sign follow it.</p>
+    <land-theme-picker />
+  </article>
+</section>
+
+<section [id]="chapters[5].id" class="tour__chapter tour__finale" [class.tour--in]="activeChapter() === 5">
+  <div class="tour__finale-copy land-panel">
+    <p class="land-eyebrow">Lights out · last stop</p>
+    <h2>YOUR ISLAND.<br />YOUR RULES.</h2>
+    <button type="button" class="tour__install" (click)="copyInstallCommand()" aria-label="Copy the install command">
+      <span>$</span> {{ installCommand }} <tx-icon name="copy" />
+    </button>
+    <div class="tour__cta">
+      <button txButton size="large" icon="car" (click)="worldContextService.startDriving()">Drive</button>
+      <a txButton size="large" severity="contrast" outlined icon="book" [href]="landLinks.docs" target="_blank" rel="noopener"
+        >Read the docs</a
+      >
+      <a txButton size="large" text icon="github" [href]="landLinks.github" target="_blank" rel="noopener">Star on GitHub</a>
+    </div>
+    <p class="tour__footnote">MIT · Angular 22 · pixels by three.js</p>
+  </div>
+</section>
+
+@if (!isLastChapter()) {
+  <button
+    type="button"
+    class="tour__next"
+    (click)="goToChapter(activeChapter() + 1)"
+    [attr.aria-label]="'Next: ' + chapters[activeChapter() + 1].district"
+  >
+    <i></i>
+    <span>{{ activeChapter() + 1 }}/{{ chapters.length }}</span>
+  </button>
+}

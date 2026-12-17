@@ -1,0 +1,91 @@
+{
+  "name": "land",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "land",
+  "sourceRoot": "apps/land/src",
+  "tags": [
+    "type:app",
+    "scope:land"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/land",
+        "index": "apps/land/src/index.html",
+        "browser": "apps/land/src/main.ts",
+        "tsConfig": "apps/land/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/land/public"
+          },
+          {
+            "glob": "*.txt",
+            "input": "licenses",
+            "output": "licenses"
+          }
+        ],
+        "styles": [
+          "node_modules/@fontsource/press-start-2p/400.css",
+          "node_modules/@fontsource/pixelify-sans/400.css",
+          "node_modules/@fontsource/pixelify-sans/600.css",
+          "node_modules/@fontsource/pixelify-sans/700.css",
+          "apps/land/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/land/src/environments/environment.ts",
+              "with": "apps/land/src/environments/environment.prod.ts"
+            }
+          ],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1.5mb",
+              "maximumError": "3mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "16kb",
+              "maximumError": "24kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "land:build:production"
+        },
+        "development": {
+          "buildTarget": "land:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4500,
+        "host": "127.0.0.1"
+      }
+    }
+  }
+}

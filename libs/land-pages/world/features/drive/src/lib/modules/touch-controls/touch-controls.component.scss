@@ -1,0 +1,48 @@
+:host {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  :host {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.touch__pad {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+button {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--land-panel);
+  box-shadow: var(--land-pixel-border);
+  color: #fff;
+  font-size: 26px;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch__small {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+}
+
+.touch__gas {
+  width: 84px;
+  height: 84px;
+  background: var(--land-accent);
+  color: var(--land-ink);
+}

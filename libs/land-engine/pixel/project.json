@@ -1,0 +1,12 @@
+{
+  "name": "land-engine-pixel",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/land-engine/pixel/src",
+  "prefix": "eng",
+  "projectType": "library",
+  "tags": [
+    "type:util",
+    "scope:land"
+  ],
+  "targets": {}
+}

@@ -1,0 +1,47 @@
+<p class="controls__caption"><tx-icon name="sparkles" /> These controls are tectra components. They run the island.</p>
+<div class="controls__field">
+  <div class="controls__head">
+    <span>Time</span>
+    <tx-toggle-switch
+      size="small"
+      label="Auto"
+      [ngModel]="worldContextService.autoTime()"
+      (ngModelChange)="worldContextService.autoTime.set(!!$event)"
+    />
+  </div>
+  <tx-slider
+    [min]="0"
+    [max]="24"
+    [step]="0.25"
+    [ngModel]="worldContextService.hour()"
+    (ngModelChange)="changeHour($event)"
+    [disabled]="worldContextService.autoTime()"
+    ariaLabel="Time of day"
+  />
+  <span class="controls__value">{{ clockLabel() }}</span>
+</div>
+<div class="controls__field">
+  <span class="controls__head">Weather</span>
+  <tx-select-button
+    [options]="weatherOptions"
+    optionLabel="label"
+    optionValue="value"
+    optionIcon="icon"
+    [value]="worldContextService.weather()"
+    (valueChange)="selectWeather($event)"
+    [allowEmpty]="false"
+    fluid
+    ariaLabel="Weather"
+  />
+</div>
+<div class="controls__field">
+  <div class="controls__head">
+    <span>Traffic</span>
+    <span class="controls__value">{{ worldContextService.traffic() }} cars</span>
+  </div>
+  <tx-slider [min]="0" [max]="30" [ngModel]="worldContextService.traffic()" (ngModelChange)="changeTraffic($event)" ariaLabel="Traffic" />
+</div>
+<div class="controls__toggles">
+  <tx-toggle-switch label="Neon" [ngModel]="worldContextService.neon()" (ngModelChange)="worldContextService.neon.set(!!$event)" />
+  <tx-toggle-switch label="Sound" [ngModel]="worldContextService.sound()" (ngModelChange)="worldContextService.sound.set(!!$event)" />
+</div>

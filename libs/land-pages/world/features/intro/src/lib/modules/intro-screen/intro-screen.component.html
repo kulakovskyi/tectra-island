@@ -1,0 +1,32 @@
+<div class="intro__sky" aria-hidden="true">
+  <div class="intro__sun"></div>
+  <div class="intro__sea"></div>
+  <div class="intro__island"></div>
+</div>
+
+<div class="intro__content">
+  <p class="intro__eyebrow">ANGULAR UI KIT · PIXEL EDITION</p>
+  <h1 class="intro__title" aria-label="tectra">
+    @for (letter of titleLetters; track $index) {
+      <span [style.animation-delay.ms]="200 + $index * 110">{{ letter }}</span>
+    }
+  </h1>
+  <p class="intro__subtitle">ISLAND</p>
+
+  <div class="intro__status">
+    @if (worldContextService.failed()) {
+      <p class="intro__error" role="alert">{{ worldContextService.failed() }}</p>
+    } @else if (!worldContextService.ready()) {
+      <div class="intro__row">
+        <span>{{ worldContextService.loadingLabel() }}…</span>
+        <span class="intro__percent">{{ worldContextService.progress() }}%</span>
+      </div>
+      <tx-progress-bar [value]="worldContextService.progress()" ariaLabel="Loading the island" />
+    } @else {
+      <button txButton size="large" icon="play" class="intro__start" (click)="worldContextService.startWorld()">PRESS START</button>
+      <p class="intro__hint"><span class="land-kbd">ENTER</span> to start · <tx-icon name="volume-up" /> chiptune on</p>
+    }
+  </div>
+</div>
+
+<p class="intro__tip" aria-live="polite"><b>TIP</b> {{ tip() }}</p>

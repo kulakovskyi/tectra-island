@@ -1,0 +1,200 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+:host > * {
+  pointer-events: auto;
+}
+
+.drive__mission {
+  position: absolute;
+  top: 104px;
+  left: 50%;
+  width: min(420px, 92vw);
+  transform: translateX(-50%);
+  padding: 14px 16px 16px;
+}
+
+.drive__mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drive__count {
+  font: 400 14px/1 var(--land-display);
+}
+
+.drive__goal {
+  margin: 8px 0 10px;
+}
+
+.drive__waypoint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font: 400 8px/1.4 var(--land-display);
+}
+
+.drive__waypoint b {
+  margin-left: auto;
+  color: var(--land-accent);
+}
+
+.drive__arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--land-accent);
+  color: var(--land-ink);
+  font-size: 18px;
+}
+
+.drive__gauge {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  width: 180px;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  background: var(--land-panel);
+  box-shadow: var(--land-pixel-border), var(--land-pixel-shadow);
+}
+
+.drive__gauge tx-knob {
+  position: absolute;
+  inset: 0;
+}
+
+.drive__readout {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.drive__readout b {
+  font: 400 32px/1 var(--land-display);
+}
+
+.drive__readout span {
+  font: 400 8px/1 var(--land-display);
+  color: rgb(255 255 255 / 0.7);
+}
+
+.drive__gauge--boost .drive__readout b {
+  color: var(--land-accent);
+  animation: drive-flash 0.2s steps(2) infinite;
+}
+
+.drive__gear {
+  position: absolute;
+  bottom: 18px;
+  padding: 4px 8px;
+  background: var(--land-ink);
+  font: 400 10px/1 var(--land-display);
+}
+
+.drive__keys {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: calc(100vw - 520px);
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--land-ink);
+}
+
+.drive__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.drive__camera {
+  position: absolute;
+  right: 28px;
+  bottom: 220px;
+  text-transform: capitalize;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .drive__keys {
+    display: none;
+  }
+
+  .drive__gauge {
+    right: auto;
+    left: 10px;
+    bottom: 132px;
+    transform: scale(0.62);
+    transform-origin: bottom left;
+  }
+
+  .drive__mission {
+    top: 72px;
+    padding: 10px 12px 12px;
+  }
+
+  .drive__goal {
+    display: none;
+  }
+
+  .drive__camera {
+    bottom: 254px;
+    right: 10px;
+  }
+}
+
+.drive__crash {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  padding: 14px 22px;
+  background: #ffe14f;
+  color: var(--land-ink);
+  box-shadow:
+    0 0 0 4px var(--land-ink),
+    8px 8px 0 4px #ff4f6d;
+  font: 400 clamp(24px, 4vw, 44px) / 1 var(--land-display);
+  pointer-events: none;
+  animation: drive-crash 0.9s steps(6) both;
+}
+
+@keyframes drive-crash {
+  0% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(0.2);
+  }
+
+  20% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1.25);
+  }
+
+  35%,
+  80% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -60%) rotate(-6deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes drive-flash {
+  50% {
+    color: #fff;
+  }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: tectra UI kit
+    url: https://github.com/kulakovskyi/tectra-ng/issues
+    about: Bugs and ideas for the components themselves go to the tectra-ng repository.
+  - name: Security problem
+    url: https://github.com/kulakovskyi/tectra-island/security/advisories/new
+    about: Please report security problems privately.

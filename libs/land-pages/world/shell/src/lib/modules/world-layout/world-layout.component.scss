@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.world__canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.world__bars i {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 10vh;
+  background: var(--land-ink);
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.8s steps(8);
+}
+
+.world__bars i:first-child {
+  top: 0;
+}
+
+.world__bars i:last-child {
+  bottom: 0;
+}
+
+:host(.world--live) .world__bars i:first-child {
+  transform: translateY(-100%);
+  transition-delay: 4.2s;
+}
+
+:host(.world--live) .world__bars i:last-child {
+  transform: translateY(100%);
+  transition-delay: 4.2s;
+}
+
+.world__hud {
+  transition: opacity 0.3s steps(3);
+}
+
+:host(.world--photo) .world__hud {
+  opacity: 0;
+  pointer-events: none;
+}

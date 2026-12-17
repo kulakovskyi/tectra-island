@@ -1,0 +1,43 @@
+:host {
+  display: grid;
+  gap: 14px;
+}
+
+.picker__field {
+  display: grid;
+  gap: 8px;
+}
+
+.picker__head {
+  font: 400 8px/1.4 var(--land-display);
+  color: rgb(255 255 255 / 0.7);
+}
+
+.picker__swatch {
+  display: block;
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 0 2px var(--land-ink);
+}
+
+.picker__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.picker__preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 2px dashed rgb(255 255 255 / 0.15);
+}
+
+.picker__preview tx-progress-bar {
+  flex-basis: 100%;
+}

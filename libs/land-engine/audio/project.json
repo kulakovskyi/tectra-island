@@ -1,0 +1,12 @@
+{
+  "name": "land-engine-audio",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/land-engine/audio/src",
+  "prefix": "eng",
+  "projectType": "library",
+  "tags": [
+    "type:util",
+    "scope:land"
+  ],
+  "targets": {}
+}

@@ -1,0 +1,36 @@
+<div class="picker__field">
+  <span class="picker__head">Accent</span>
+  <tx-select-button
+    [options]="accentOptions"
+    optionLabel="label"
+    optionValue="value"
+    [value]="worldContextService.accent()"
+    (valueChange)="selectAccent($event)"
+    [allowEmpty]="false"
+    ariaLabel="Accent colour"
+  >
+    <ng-template txSelectButtonItem let-option>
+      <span class="picker__swatch" [style.background]="option.color" [txTooltip]="option.label"></span>
+      <span class="picker__hidden">{{ option.label }}</span>
+    </ng-template>
+  </tx-select-button>
+</div>
+<div class="picker__field">
+  <span class="picker__head">Style</span>
+  <tx-select-button
+    [options]="styleOptions"
+    optionLabel="label"
+    optionValue="value"
+    [value]="worldContextService.style()"
+    (valueChange)="selectStyle($event)"
+    [allowEmpty]="false"
+    fluid
+    ariaLabel="Style"
+  />
+</div>
+<div class="picker__preview">
+  <button txButton icon="check">Primary</button>
+  <button txButton severity="secondary" outlined>Outlined</button>
+  <tx-tag value="Token" />
+  <tx-progress-bar [value]="68" size="small" ariaLabel="Example progress" />
+</div>

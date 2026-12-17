@@ -1,0 +1,12 @@
+{
+  "name": "land-pages-shared-tokens",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/land-pages/shared/tokens/src",
+  "prefix": "land",
+  "projectType": "library",
+  "tags": [
+    "type:shared",
+    "scope:land"
+  ],
+  "targets": {}
+}

@@ -1,0 +1,31 @@
+.settings {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 6px;
+}
+
+.settings__field {
+  display: grid;
+  gap: 10px;
+}
+
+.settings__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings__label {
+  font-weight: 700;
+}
+
+small {
+  color: var(--tx-text-secondary);
+}
+
+.settings__toggles,
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}

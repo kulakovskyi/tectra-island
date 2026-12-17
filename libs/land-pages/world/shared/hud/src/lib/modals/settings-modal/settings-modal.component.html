@@ -1,0 +1,74 @@
+<tx-dialog [(visible)]="worldContextService.settingsOpen" header="Settings" size="small">
+  <div class="settings">
+    <div class="settings__field">
+      <span class="settings__label">Pixel size</span>
+      <tx-select-button
+        [options]="qualityOptions"
+        optionLabel="label"
+        optionValue="value"
+        [value]="worldContextService.quality()"
+        (valueChange)="selectQuality($event)"
+        [allowEmpty]="false"
+        fluid
+        ariaLabel="Pixel size"
+      />
+      <small>Chunky pixels are the fastest. The island switches by itself when frames drop.</small>
+    </div>
+    <div class="settings__field">
+      <span class="settings__label">Weather</span>
+      <tx-select-button
+        [options]="weatherOptions"
+        optionLabel="label"
+        optionValue="value"
+        optionIcon="icon"
+        [value]="worldContextService.weather()"
+        (valueChange)="selectWeather($event)"
+        [allowEmpty]="false"
+        fluid
+        ariaLabel="Weather"
+      />
+    </div>
+    <div class="settings__field">
+      <div class="settings__row">
+        <span class="settings__label">Time of day</span>
+        <tx-toggle-switch
+          size="small"
+          label="Follow the tour"
+          [ngModel]="worldContextService.autoTime()"
+          (ngModelChange)="worldContextService.autoTime.set(!!$event)"
+        />
+      </div>
+      <tx-slider
+        [min]="0"
+        [max]="24"
+        [step]="0.25"
+        [ngModel]="worldContextService.hour()"
+        (ngModelChange)="changeHour($event)"
+        [disabled]="worldContextService.autoTime()"
+        ariaLabel="Time of day"
+      />
+    </div>
+    <div class="settings__field">
+      <span class="settings__label">Traffic · {{ worldContextService.traffic() }} cars</span>
+      <tx-slider
+        [min]="0"
+        [max]="30"
+        [ngModel]="worldContextService.traffic()"
+        (ngModelChange)="changeTraffic($event)"
+        ariaLabel="Traffic"
+      />
+    </div>
+    <div class="settings__toggles">
+      <tx-toggle-switch
+        label="Neon signs"
+        [ngModel]="worldContextService.neon()"
+        (ngModelChange)="worldContextService.neon.set(!!$event)"
+      />
+      <tx-toggle-switch label="Sound" [ngModel]="worldContextService.sound()" (ngModelChange)="worldContextService.sound.set(!!$event)" />
+    </div>
+    <div class="settings__actions">
+      <button txButton severity="secondary" outlined icon="image" (click)="worldContextService.enterPhotoMode()">Photo mode (P)</button>
+      <button txButton severity="secondary" outlined icon="refresh" (click)="worldContextService.resetDistricts()">Reset districts</button>
+    </div>
+  </div>
+</tx-dialog>

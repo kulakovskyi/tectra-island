@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 6px 0 16px;
+}
+
+.telemetry__meters {
+  flex: 1;
+  display: grid;
+  gap: 12px;
+}
+
+.telemetry__meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.telemetry__meter b {
+  font: 400 8px/1.6 var(--land-display);
+  color: #fff;
+}
+
+.telemetry__meter tx-progress-bar {
+  grid-column: 1 / -1;
+}

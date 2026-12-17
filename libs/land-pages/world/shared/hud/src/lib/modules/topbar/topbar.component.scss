@@ -1,0 +1,180 @@
+:host {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 16px;
+  pointer-events: none;
+  animation: topbar-fade 0.4s 4.4s steps(4) both;
+}
+
+.topbar__chip {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 8px;
+  background: var(--land-panel);
+  box-shadow: var(--land-pixel-border), var(--land-pixel-shadow);
+}
+
+.topbar__brand {
+  justify-self: start;
+  gap: 10px;
+  padding-right: 14px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.topbar__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--land-accent);
+  color: var(--land-ink);
+  font-size: 20px;
+}
+
+.topbar__name {
+  font: 400 14px/1 var(--land-display);
+}
+
+.topbar__edition {
+  padding: 4px 6px;
+  background: var(--land-ink);
+  color: var(--land-accent);
+  font: 400 8px/1 var(--land-display);
+}
+
+.topbar__chapters {
+  gap: 6px;
+}
+
+.topbar__chapter {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font: 400 10px/1 var(--land-display);
+  color: rgb(255 255 255 / 0.6);
+  transition:
+    background 0.15s steps(2),
+    color 0.15s steps(2);
+}
+
+.topbar__chapter:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.topbar__chapter:focus-visible {
+  outline: 2px solid var(--land-accent);
+}
+
+.topbar__chapter--active,
+.topbar__chapter--active:hover {
+  background: var(--land-accent);
+  color: var(--land-ink);
+}
+
+.topbar__live {
+  gap: 10px;
+  width: 256px;
+  justify-content: center;
+  font: 400 10px/1 var(--land-display);
+}
+
+.topbar__live i {
+  width: 10px;
+  height: 10px;
+  background: #ff3b5c;
+  animation: topbar-blink 1s steps(2) infinite;
+}
+
+.topbar__actions {
+  justify-self: end;
+  gap: 4px;
+}
+
+.topbar__drive {
+  min-width: 132px;
+  margin-left: 4px;
+}
+
+.topbar__github {
+  display: contents;
+}
+
+.land-kbd {
+  margin-left: 6px;
+  height: 20px;
+  min-width: 20px;
+}
+
+@media (max-width: 900px) {
+  :host {
+    grid-template-columns: 1fr auto;
+  }
+
+  .topbar__chapters,
+  .topbar__live,
+  .topbar__edition {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  :host {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .topbar__chip {
+    height: 46px;
+    padding: 0 5px;
+  }
+
+  .topbar__brand {
+    padding-right: 8px;
+  }
+
+  .topbar__mark {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .topbar__name {
+    font-size: 10px;
+  }
+
+  .topbar__github,
+  .topbar__drive .land-kbd {
+    display: none;
+  }
+
+  .topbar__drive {
+    min-width: 0;
+  }
+}
+
+@keyframes topbar-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes topbar-blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "tectra-island",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The tectra Angular UI kit as a pixel-art island city you can sail around and drive \u2014 rendered live with three.js.",
+  "homepage": "https://island.tectra-ng.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kulakovskyi/tectra-island.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kulakovskyi/tectra-island/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "tectra",
+    "three.js",
+    "pixel-art",
+    "webgl",
+    "nx",
+    "signals",
+    "landing-page",
+    "isometric"
+  ],
+  "scripts": {
+    "start": "nx serve land",
+    "build": "nx build land --output-style=static && node scripts/publish-licenses.mjs",
+    "lint": "nx run-many -t lint",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check": "npm run check:structure && npm run lint && npm run build",
+    "format": "prettier --write .",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.4",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/router": "^22.3.3",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@tectra-ng/brand-icons": "^0.4.10",
+    "@tectra-ng/core": "^0.4.10",
+    "@tectra-ng/icons": "^0.4.10",
+    "@tectra-ng/themes": "^0.4.10",
+    "@tectra-ng/tokens": "^0.4.10",
+    "@tectra-ng/ui": "^0.4.10",
+    "rxjs": "~7.8.0",
+    "three": "^0.187.0",
+    "tslib": "^2.9.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/core": "^22.3.0",
+    "@angular-devkit/schematics": "^22.3.0",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.3",
+    "@angular/language-service": "^22.3.3",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
+    "@nx/angular": "^24.1.0",
+    "@nx/devkit": "^24.1.0",
+    "@nx/eslint": "^24.1.0",
+    "@nx/eslint-plugin": "^24.1.0",
+    "@nx/js": "^24.1.0",
+    "@nx/web": "^24.1.0",
+    "@nx/workspace": "^24.1.0",
+    "@schematics/angular": "^22.3.0",
+    "@types/node": "^22.20.7",
+    "@types/three": "^0.187.0",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "nx": "^24.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "wrangler": "^4.151.2"
+  }
+}

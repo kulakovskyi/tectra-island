@@ -1,0 +1,10 @@
+node_modules
+dist
+.angular
+.nx
+out-tsc
+coverage
+.wrangler
+.idea
+.vscode
+.DS_Store

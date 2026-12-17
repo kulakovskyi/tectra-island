@@ -1,0 +1,12 @@
+{
+  "name": "land-pages-world-tour",
+  "$schema": "../../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/land-pages/world/features/tour/src",
+  "prefix": "land",
+  "projectType": "library",
+  "tags": [
+    "type:feature",
+    "scope:land"
+  ],
+  "targets": {}
+}

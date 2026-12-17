@@ -1,0 +1,11 @@
+{
+  "name": "tectra-island",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist/apps/land/browser",
+    "not_found_handling": "single-page-application",
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "island.tectra-ng.com", "custom_domain": true }],
+}

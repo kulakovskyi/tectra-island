@@ -1,0 +1,25 @@
+@if (worldContextService.telemetry(); as telemetry) {
+  <tx-knob
+    [value]="framesPerSecond()"
+    [max]="120"
+    [size]="128"
+    arc="dial"
+    readonly
+    valueTemplate="{value} fps"
+    ariaLabel="Frames per second"
+  />
+  <div class="telemetry__meters">
+    <div class="telemetry__meter">
+      <span>Pixels</span><b>{{ telemetry.pixels | number }}</b>
+      <tx-progress-bar [value]="telemetry.pixels" [max]="400000" size="small" ariaLabel="Rendered pixels" />
+    </div>
+    <div class="telemetry__meter">
+      <span>Draw calls</span><b>{{ telemetry.drawCalls | number }}</b>
+      <tx-progress-bar [value]="telemetry.drawCalls" [max]="400" size="small" ariaLabel="Draw calls" />
+    </div>
+    <div class="telemetry__meter">
+      <span>Night</span><b>{{ telemetry.night * 100 | number: '1.0-0' }}%</b>
+      <tx-progress-bar [value]="telemetry.night * 100" size="small" ariaLabel="Night" />
+    </div>
+  </div>
+}

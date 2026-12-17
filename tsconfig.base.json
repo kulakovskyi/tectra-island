@@ -1,0 +1,68 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "module": "preserve",
+    "emitDecoratorMetadata": false,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "isolatedModules": true,
+    "paths": {
+      "@land-engine/audio": [
+        "./libs/land-engine/audio/src/index.ts"
+      ],
+      "@land-engine/core": [
+        "./libs/land-engine/core/src/index.ts"
+      ],
+      "@land-engine/pixel": [
+        "./libs/land-engine/pixel/src/index.ts"
+      ],
+      "@land-engine/runtime": [
+        "./libs/land-engine/runtime/src/index.ts"
+      ],
+      "@land-engine/world": [
+        "./libs/land-engine/world/src/index.ts"
+      ],
+      "@land-pages/shared/app-core": [
+        "./libs/land-pages/shared/app-core/src/index.ts"
+      ],
+      "@land-pages/shared/tokens": [
+        "./libs/land-pages/shared/tokens/src/index.ts"
+      ],
+      "@land-pages/world/drive": [
+        "./libs/land-pages/world/features/drive/src/index.ts"
+      ],
+      "@land-pages/world/intro": [
+        "./libs/land-pages/world/features/intro/src/index.ts"
+      ],
+      "@land-pages/world/shared/hud": [
+        "./libs/land-pages/world/shared/hud/src/index.ts"
+      ],
+      "@land-pages/world/shared/world-context": [
+        "./libs/land-pages/world/shared/world-context/src/index.ts"
+      ],
+      "@land-pages/world/shell": [
+        "./libs/land-pages/world/shell/src/index.ts"
+      ],
+      "@land-pages/world/tour": [
+        "./libs/land-pages/world/features/tour/src/index.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}
