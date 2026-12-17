@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { computed, effect, inject, Injectable, isDevMode, signal, untracked } from '@angular/core';
 import { CameraView, Quality, Telemetry, VirtualControl, Weather } from '@land-engine/core';
-import { CityEngine } from '@land-engine/runtime';
+import { CityEngine, DEFAULT_QUALITY } from '@land-engine/runtime';
 import { TxThemeService } from '@tectra-ng/core/config';
 import { TECTRA_STYLES } from '@tectra-ng/themes';
 import { ACCENT_PALETTES, TectraAccent } from '@tectra-ng/tokens';
@@ -27,7 +27,7 @@ export class WorldContextService {
   readonly mode = signal<'tour' | 'drive'>('tour');
   readonly chapter = signal(0);
   readonly telemetry = signal<Telemetry | null>(null);
-  readonly quality = signal<Quality>('high');
+  readonly quality = signal<Quality>(DEFAULT_QUALITY);
   readonly weather = signal<Weather>('clear');
   readonly autoTime = signal(true);
   readonly hour = signal(18.5);

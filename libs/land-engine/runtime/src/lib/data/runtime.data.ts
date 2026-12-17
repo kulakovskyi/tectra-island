@@ -3,6 +3,7 @@ import { Quality } from '@land-engine/core';
 export const CAMERA_ELEVATION = (30 * Math.PI) / 180;
 export const DRIVE_ELEVATION = (58 * Math.PI) / 180;
 export const CAMERA_DISTANCE = 320;
+export const DEFAULT_QUALITY: Quality = 'ultra';
 export const PIXEL_SIZE: Record<Quality, number> = { low: 4, high: 3, ultra: 2 };
 export const SPEED_SCALE = 6.5;
 export const INTRO_SECONDS = 4.8;

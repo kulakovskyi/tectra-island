@@ -22,6 +22,7 @@ import {
   CAMERA_DISTANCE,
   CAMERA_ELEVATION,
   CAR_SPAWN,
+  DEFAULT_QUALITY,
   DRIVE_ELEVATION,
   DRIVE_HOUR,
   INTRO_SECONDS,
@@ -50,7 +51,7 @@ export class CityEngine {
   private readonly timer = new THREE.Timer();
   private frame = 0;
   private running = false;
-  private quality: Quality = 'high';
+  private quality: Quality = DEFAULT_QUALITY;
   private weather: Weather = 'clear';
   private neon = true;
   private hourOverride: number | null = null;
@@ -115,7 +116,6 @@ export class CityEngine {
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.info.autoReset = false;
     this.pipeline = new PixelPipeline(this.renderer);
-    this.quality = window.matchMedia('(pointer: coarse)').matches ? 'low' : 'high';
     this.scene.fog = this.fog;
     this.scene.background = this.fog.color;
     this.scene.add(this.island.group, this.hemi, this.sun, this.sun.target);
@@ -418,13 +418,13 @@ export class CityEngine {
   }
 
   private watchQuality(): void {
-    if (this.mode === 'loading' || this.quality === 'low') return;
+    if (this.mode === 'loading' || this.quality !== 'ultra') return;
     this.qualityClock += 0.5;
     if (this.qualityClock < 3) return;
     this.qualitySamples.push(this.fps);
     if (this.qualitySamples.length > 8) this.qualitySamples.shift();
     if (this.qualitySamples.length === 8 && this.qualitySamples.reduce((a, b) => a + b, 0) / 8 < 30) {
-      this.quality = this.quality === 'ultra' ? 'high' : 'low';
+      this.quality = 'high';
       this.qualitySamples = [];
       this.resize();
     }
